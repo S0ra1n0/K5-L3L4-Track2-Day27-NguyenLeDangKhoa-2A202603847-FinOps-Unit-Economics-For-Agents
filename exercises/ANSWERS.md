@@ -13,9 +13,9 @@ Mã sinh viên: 2A202603847
 
 ## Bài 2 · Visibility & attribution
 
-1. 
-2. 
-3. 
+1. Theo report, acme tốn nhất: $0.1320 (40.8% spend prod). Nhưng acme chỉ hơn lawfirm $0.016, còn nhóm (untagged) có $0.027 (req-012, không có tag tenant và team_id là null). Nếu req-012 thuộc lawfirm thì lawfirm thành $0.143 và vượt acme. Vì vậy tôi sẽ trả lời CFO: "acme đang tốn nhất, nhưng chưa chắc chắn vì còn 8.3% spend chưa biết thuộc tenant nào". Ngoài ra report chỉ tính prod; nếu tính cả dev/staging thì tổng là $0.4808 và tenant nội bộ internal tốn nhất ($0.15).
+2. Luật đề xuất: ở prod, gateway tự điền tag còn thiếu nếu suy ra được từ API key (tenant từ team_id, feature mặc định của key). Như vậy req-008 thiếu feature sẽ được điền. Riêng user_id thì gateway không suy ra được, vì một key dùng chung cho nhiều người dùng; request thiếu user_id (như req-007) vẫn được cho chạy nhưng gắn user_id=unknown và gửi cảnh báo cho đội phụ trách để sửa code. Ở dev/staging thì chặn hẳn request thiếu tag, để lỗi bị phát hiện trước khi lên prod. Cách này không chặn nhầm request thật của khách ở prod, mà vẫn ép đội dev gắn đủ tag.
+3. __Showback__. Lý do: dữ liệu chưa đủ sạch để tính tiền thật, vì còn 8.3% spend prod chưa biết thuộc tenant nào và 5.8% spend thiếu tag bắt buộc. Nếu chargeback ngay thì phần tiền này không biết thu của ai, và tính sai sẽ khiến tenant khiếu nại. Rủi ro của showback: tenant chỉ nhận báo cáo, không bị trừ tiền thật, nên có thể không thay đổi cách dùng và chi phí vẫn tăng. Khi tỉ lệ untagged về gần 0 trong vài tháng liên tiếp thì chuyển sang chargeback.
 
 ## Bài 3 · Routing & cascade theo Pareto
 
