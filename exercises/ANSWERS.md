@@ -63,7 +63,7 @@ Mã sinh viên: 2A202603847
    - Câu hỏi phụ thuộc người hỏi nhưng không có mã: "Đơn của tôi đang ở đâu?" từ hai khách khác nhau có cùng entity (rỗng). Guard cho qua, và khách sau nhận được đơn của khách trước.
 
    Ngược lại, cùng một số viết khác cách ("0903 123 456" và "0903123456") sẽ bị guard chặn nhầm. Vì vậy, các câu hỏi phụ thuộc từng khách nên chia cache theo user, hoặc không dùng semantic cache.
-4. (tuỳ chọn)
+4. (tuỳ chọn; chưa đo vì không có API key, đây là lập luận) Bẫy **nặng thêm**. Embedding thật hiểu nghĩa câu, nên paraphrase được điểm cao hơn. Nhưng nó cũng coi "#48213" và "#48291" gần như giống nhau, vì mã số ít mang nghĩa. Vì vậy near-miss cũng lên điểm rất cao, có thể vượt 0.95. Ở ngưỡng 0.85, hit rate tăng nhưng số false hit cũng tăng, và tăng ngưỡng vẫn không tách được hai nhóm. Entity guard vẫn bắt buộc phải có.
 
 ## Bài 6 · Log sampling
 
