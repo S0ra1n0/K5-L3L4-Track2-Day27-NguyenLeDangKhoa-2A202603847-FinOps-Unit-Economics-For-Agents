@@ -82,7 +82,11 @@ Mã sinh viên: 2A202603847
 
 ## Bài 7 · Cut-validation gate
 
-1. 
-2. 
-3. 
-4. 
+1. Rẻ nhất là **100% Haiku 5.5**: $0.00049/resolved, rẻ hơn baseline 94%. Nhưng nó bị loại vì chất lượng tụt: eval score chỉ còn 0.818. Con số này dưới mức tối thiểu 0.90 (`eval_below_min`), và giảm 0.102 so với baseline 0.920, vượt mức cho phép 0.02 (`eval_regression`). Rẻ mà trả lời sai thì ticket phải chuyển cho người, giống kết luận ở bài 1 và bài 3. Ứng viên duy nhất PASS là cascade ngưỡng 0.6: rẻ hơn 76%, eval 0.905, đủ cả 5 kiểm tra.
+2. Scale-to-zero FAIL vì cold start: 2/20 request (10%) có TTFT 8,900–9,300 ms. Vì vậy p95 TTFT là 8,900 ms, vượt SLO 800 ms, và p95 latency cũng vượt. 18 request còn lại đều dưới 520 ms. Đề xuất: ban đêm **không tắt hẳn, giữ 1 replica nhỏ luôn chạy** (min replicas = 1) thay vì về 0. Có thể thêm hai cách:
+   - Bật lại máy theo lịch trước giờ traffic tăng buổi sáng.
+   - Khi máy đang khởi động thì chuyển request sang API (Sonnet), để khách không phải chờ.
+
+   Chỉ cần tỉ lệ request gặp cold start dưới 5% thì p95 TTFT về khoảng 520 ms, qua SLO. Một replica nhỏ ban đêm tốn ít, nên vẫn giữ được phần lớn khoản tiết kiệm 17%.
+3. Mục đích của một lần "cắt cost" là giảm cost. Nếu cost không giảm mà vẫn ship thì ta chịu rủi ro thay đổi hệ thống mà không được gì. Ứng viên order ID lên đầu còn **tăng** cost 11% ($0.0091 so với $0.00819), vì cache gần như không bao giờ hit nhưng mỗi lần miss vẫn trả write premium (bài 4). Chất lượng và latency không đổi nên các kiểm tra khác đều qua. Nếu gate chỉ kiểm chất lượng, thay đổi làm tốn tiền hơn này sẽ lọt lên production mà không ai biết. Vì vậy gate dùng `>=`: cost bằng baseline cũng tính là không tiết kiệm.
+4. Gắn script vào **CI/CD như một bước bắt buộc**, chạy trước khi merge hoặc deploy bất kỳ thay đổi nào ảnh hưởng đến cost: đổi model, ngưỡng router hoặc cascade, cấu trúc prompt và cache, cấu hình hạ tầng (scale-to-zero). Đặc biệt phải chạy **trước khi đổi cấu hình router ở production**, vì loại thay đổi này thường không qua code review. Exit code 1 sẽ chặn deploy. Sau khi ship, chạy lại định kỳ trên traffic thật để phát hiện chất lượng tụt dần. Quyền override: không để người đề xuất tự override. Chỉ người chịu trách nhiệm chất lượng sản phẩm (product/eng owner) cùng người phụ trách FinOps được duyệt, phải ghi lý do và thời hạn vào log. Không được override luật chất lượng (eval) chỉ để tiết kiệm tiền.
