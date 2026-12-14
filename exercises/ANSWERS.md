@@ -48,9 +48,21 @@ Mã sinh viên: 2A202603847
 
 ## Bài 5 · Semantic-cache trap
 
-1. 
-2. 
-3. 
+1. Ở ngưỡng 0.85, cache có 8 hit, trong đó 7 hit sai đáp án. False-hit rate là **88%**, nên cứ 8 lần dùng cache thì 7 lần trả sai. Các cặp sai chỉ khác mã đơn, số điện thoại hoặc mã giảm giá, ví dụ #48213 và #48291. Hậu quả cho khách:
+   - Nhận trạng thái giao hàng, phí ship hoặc tình trạng hoàn tiền của đơn người khác.
+   - Được báo mã SALE20 còn dùng được trong khi thực ra không.
+   - Bị lộ thông tin đơn của người khác: sai thông tin, mất niềm tin, và có thể là sự cố bảo mật dữ liệu.
+
+   Hệ thống cũng không biết mình trả lời sai, vì false hit trông giống hệt một lần cache hit bình thường.
+2. Ở ngưỡng 0.95, số hit về 0: false hit hết, nhưng cả 8 cặp paraphrase cũng không còn được dùng cache. Cache trở nên vô dụng, chỉ tốn tiền embedding. Vấn đề gốc là similarity không tách được hai nhóm: cặp near-miss cao nhất (SALE50/SALE20) được 0.930, còn cao hơn mọi cặp paraphrase (cao nhất 0.924). Vì vậy không có ngưỡng nào vừa giữ paraphrase vừa chặn near-miss. Khác nhau một chữ số chỉ làm đổi vài trigram, nên điểm vẫn rất cao. Cần thêm một bước kiểm tra khác ngoài similarity, như entity guard.
+3. Entity guard chỉ so các từ có chữ số, nên bỏ sót những khác biệt không có số:
+   - Phủ định: "Có giao chủ nhật không?" so với "Không giao chủ nhật à?".
+   - Ngày tháng viết bằng chữ: "hôm nay" / "ngày mai", "thứ hai" / "thứ ba".
+   - Số viết bằng chữ: "thiếu hai món" / "thiếu ba món".
+   - Tên sản phẩm hoặc địa điểm: "áo đỏ" / "áo xanh", "nội thành" / "ngoại thành".
+   - Câu hỏi phụ thuộc người hỏi nhưng không có mã: "Đơn của tôi đang ở đâu?" từ hai khách khác nhau có cùng entity (rỗng). Guard cho qua, và khách sau nhận được đơn của khách trước.
+
+   Ngược lại, cùng một số viết khác cách ("0903 123 456" và "0903123456") sẽ bị guard chặn nhầm. Vì vậy, các câu hỏi phụ thuộc từng khách nên chia cache theo user, hoặc không dùng semantic cache.
 4. (tuỳ chọn)
 
 ## Bài 6 · Log sampling
