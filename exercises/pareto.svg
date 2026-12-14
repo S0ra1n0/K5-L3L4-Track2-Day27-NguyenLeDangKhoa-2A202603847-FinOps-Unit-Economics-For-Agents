@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" font-family="sans-serif" font-size="12">
+<rect width="640" height="420" fill="white"/>
+<text x="320.0" y="22" text-anchor="middle" font-size="14" font-weight="bold">Cascade Haiku→Sonnet: Pareto (human_cost=0)</text>
+<line x1="70.0" y1="40" x2="70.0" y2="360" stroke="#eee"/><text x="70.0" y="376" text-anchor="middle">0.000</text>
+<line x1="130.0" y1="40" x2="130.0" y2="360" stroke="#eee"/><text x="130.0" y="376" text-anchor="middle">0.001</text>
+<line x1="190.0" y1="40" x2="190.0" y2="360" stroke="#eee"/><text x="190.0" y="376" text-anchor="middle">0.002</text>
+<line x1="250.00000000000003" y1="40" x2="250.00000000000003" y2="360" stroke="#eee"/><text x="250.00000000000003" y="376" text-anchor="middle">0.003</text>
+<line x1="310.0" y1="40" x2="310.0" y2="360" stroke="#eee"/><text x="310.0" y="376" text-anchor="middle">0.004</text>
+<line x1="370.00000000000006" y1="40" x2="370.00000000000006" y2="360" stroke="#eee"/><text x="370.00000000000006" y="376" text-anchor="middle">0.005</text>
+<line x1="430.00000000000006" y1="40" x2="430.00000000000006" y2="360" stroke="#eee"/><text x="430.00000000000006" y="376" text-anchor="middle">0.006</text>
+<line x1="490.00000000000006" y1="40" x2="490.00000000000006" y2="360" stroke="#eee"/><text x="490.00000000000006" y="376" text-anchor="middle">0.007</text>
+<line x1="550.0" y1="40" x2="550.0" y2="360" stroke="#eee"/><text x="550.0" y="376" text-anchor="middle">0.008</text>
+<line x1="610.0000000000001" y1="40" x2="610.0000000000001" y2="360" stroke="#eee"/><text x="610.0000000000001" y="376" text-anchor="middle">0.009</text>
+<line x1="70" y1="360.0" x2="610" y2="360.0" stroke="#eee"/><text x="64" y="364.0" text-anchor="end">80%</text>
+<line x1="70" y1="279.9999999999999" x2="610" y2="279.9999999999999" stroke="#eee"/><text x="64" y="283.9999999999999" text-anchor="end">85%</text>
+<line x1="70" y1="200.0" x2="610" y2="200.0" stroke="#eee"/><text x="64" y="204.0" text-anchor="end">90%</text>
+<line x1="70" y1="119.99999999999991" x2="610" y2="119.99999999999991" stroke="#eee"/><text x="64" y="123.99999999999991" text-anchor="end">95%</text>
+<line x1="70" y1="40.0" x2="610" y2="40.0" stroke="#eee"/><text x="64" y="44.0" text-anchor="end">100%</text>
+<line x1="70" y1="200.0" x2="610" y2="200.0" stroke="#c0392b" stroke-dasharray="5,4"/><text x="606" y="195.0" text-anchor="end" fill="#c0392b">eval gate 90%</text>
+<polyline points="99.51220293398531,331.20000000000016 99.51220293398531,331.20000000000016 99.51220293398531,331.20000000000016 99.51220293398531,331.20000000000016 130.78387485242027,284.80000000000007 156.8433203661327,241.60000000000005 189.65814585635366,192.0 219.51959701492567,139.2000000000001 303.0771802265706,86.40000000000003 442.0401448979592,72.00000000000006 585.7279979654116,67.20000000000005" fill="none" stroke="#2c6fbb" stroke-width="2"/>
+<circle cx="99.51220293398531" cy="331.20000000000016" r="4" fill="#2c6fbb"/>
+<text x="106.51220293398531" y="345.20000000000016">th 0.0–0.3</text>
+<circle cx="99.51220293398531" cy="331.20000000000016" r="4" fill="#2c6fbb"/>
+<circle cx="99.51220293398531" cy="331.20000000000016" r="4" fill="#2c6fbb"/>
+<circle cx="99.51220293398531" cy="331.20000000000016" r="4" fill="#2c6fbb"/>
+<circle cx="130.78387485242027" cy="284.80000000000007" r="4" fill="#2c6fbb"/>
+<text x="137.78387485242027" y="298.80000000000007">th 0.4</text>
+<circle cx="156.8433203661327" cy="241.60000000000005" r="4" fill="#2c6fbb"/>
+<text x="163.8433203661327" y="255.60000000000005">th 0.5</text>
+<circle cx="189.65814585635366" cy="192.0" r="6" fill="#e67e22"/>
+<text x="196.65814585635366" y="206.0">th 0.6</text>
+<circle cx="219.51959701492567" cy="139.2000000000001" r="4" fill="#2c6fbb"/>
+<text x="226.51959701492567" y="153.2000000000001">th 0.7</text>
+<circle cx="303.0771802265706" cy="86.40000000000003" r="4" fill="#2c6fbb"/>
+<text x="310.0771802265706" y="100.40000000000003">th 0.8</text>
+<circle cx="442.0401448979592" cy="72.00000000000006" r="4" fill="#2c6fbb"/>
+<text x="449.0401448979592" y="86.00000000000006">th 0.9</text>
+<circle cx="585.7279979654116" cy="67.20000000000005" r="4" fill="#2c6fbb"/>
+<text x="592.7279979654116" y="81.20000000000005">th 1.0</text>
+<rect x="556.4000000000001" y="62.200000000000045" width="10" height="10" fill="#7f8c8d"/><text x="553.4000000000001" y="58.200000000000045" text-anchor="end" fill="#555">Sonnet thẳng</text>
+<text x="340.0" y="402" text-anchor="middle">cost per resolved ticket (USD)</text>
+<text transform="translate(16,200.0) rotate(-90)" text-anchor="middle">resolution rate</text></svg>

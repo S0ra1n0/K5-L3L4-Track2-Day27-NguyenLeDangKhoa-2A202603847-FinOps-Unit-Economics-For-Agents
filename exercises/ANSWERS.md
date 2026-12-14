@@ -19,10 +19,17 @@ Mã sinh viên: 2A202603847
 
 ## Bài 3 · Routing & cascade theo Pareto
 
-1. 
-2. 
-3. 
-4. 
+1. Với gate 90%, ngưỡng được chọn là **0.6**: escalate 17.4% ticket lên Sonnet, resolution 90.5%, chi phí $0.00199/resolved. Gọi thẳng Sonnet tốn $0.00819/resolved (resolution 98.3%), nên ngưỡng 0.6 tiết kiệm **75.6%** cost per resolved ticket. Ngưỡng 0.5 rẻ hơn ($0.00145) nhưng chỉ đạt 87.4%, trượt gate.
+2. Với `human_cost_usd=1.5`, ngưỡng tối ưu nhảy từ 0.6 lên **1.0**, tức là escalate toàn bộ ticket. Chi phí: ngưỡng 0.6 thành $0.15945/resolved, còn ngưỡng 1.0 là $0.03454/resolved. Lý do: mỗi ticket Haiku làm sai giờ tốn $1.5 cho người xử lý, đắt gấp khoảng 180 lần một lần gọi Sonnet (~$0.008). Tiết kiệm tiền model bằng Haiku không bù được tiền người, nên ngưỡng càng cao càng rẻ. Thậm chí ngưỡng 1.0 vẫn đắt hơn gọi thẳng Sonnet ($0.03413) 1.2%, nên lựa chọn tốt nhất là bỏ cascade và gọi thẳng Sonnet.
+3. Với `human_cost_usd=0`, chỉ ngưỡng **1.0** đắt hơn gọi thẳng Sonnet: $0.00860 so với $0.00819/resolved (đắt hơn ~5%). Ở ngưỡng 1.0, 100% ticket bị escalate. Mỗi ticket trả cả hai lần gọi (Haiku + Sonnet), nhưng resolution vẫn là 98.3% như Sonnet, vì câu trả lời cuối cùng đều do Sonnet đưa ra. Phần tiền Haiku là trả thêm mà không được gì. Haiku rẻ bằng 1/20 Sonnet, nên cascade chỉ đắt hơn khi tỉ lệ escalate vượt khoảng 95%. Ở ngưỡng 0.9 (escalate 70.7%) vẫn còn rẻ hơn. Với `human_cost_usd=1.5` thì mọi ngưỡng đều đắt hơn gọi thẳng Sonnet (xem câu 2).
+4. Cần kiểm thêm:
+   - Chạy lại trên ticket thật lấy từ production, có người gán nhãn đúng/sai.
+   - Kiểm tra confidence của Haiku có đáng tin không (calibration): ticket Haiku tự chấm 0.9 có thật sự đúng khoảng 90% không.
+   - Tính khoảng tin cậy, vì 90.5% chỉ cao hơn gate 0.5 điểm trên 1,000 ticket.
+   - Xem resolution theo từng tenant và feature, để chắc không nhóm nào bị kém đi.
+   - Đo độ trễ của các ticket bị gọi hai lần.
+   - Dùng chi phí người xử lý thật, vì như câu 2 cho thấy, con số này làm đổi hẳn ngưỡng.
+   - Triển khai dần (shadow hoặc canary) và theo dõi resolution, có kế hoạch quay lại 100% Sonnet nếu tụt dưới gate.
 
 ## Bài 4 · Prompt caching
 

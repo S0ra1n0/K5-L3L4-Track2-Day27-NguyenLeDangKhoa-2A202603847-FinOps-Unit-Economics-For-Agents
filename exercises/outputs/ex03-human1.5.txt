@@ -1,0 +1,32 @@
+=== human_cost_usd=0.0 ===
+Baseline Sonnet: resolution 98.3%, $0.00819/resolved
+th 0.0 | esc   0.0% | res  81.8% | $0.00049 | FAIL | *
+th 0.1 | esc   0.0% | res  81.8% | $0.00049 | FAIL | *
+th 0.2 | esc   0.0% | res  81.8% | $0.00049 | FAIL | *
+th 0.3 | esc   0.0% | res  81.8% | $0.00049 | FAIL | *
+th 0.4 | esc   5.6% | res  84.7% | $0.00101 | FAIL | *
+th 0.5 | esc  10.7% | res  87.4% | $0.00145 | FAIL | *
+th 0.6 | esc  17.4% | res  90.5% | $0.00199 | PASS | *
+th 0.7 | esc  24.0% | res  93.8% | $0.00249 | PASS | *
+th 0.8 | esc  42.0% | res  97.1% | $0.00388 | PASS | *
+th 0.9 | esc  70.7% | res  98.0% | $0.00620 | PASS | *
+th 1.0 | esc 100.0% | res  98.3% | $0.00860 | PASS | *
+Chọn: 0.6 $0.00199, tiết kiệm 75.6% so với Sonnet
+Rẻ nhất không gate: 0.0 $0.00049
+
+=== human_cost_usd=1.5 ===
+Baseline Sonnet: resolution 98.3%, $0.03413/resolved
+th 0.0 | esc   0.0% | res  81.8% | $0.33423 | FAIL | 
+th 0.1 | esc   0.0% | res  81.8% | $0.33423 | FAIL | 
+th 0.2 | esc   0.0% | res  81.8% | $0.33423 | FAIL | 
+th 0.3 | esc   0.0% | res  81.8% | $0.33423 | FAIL | 
+th 0.4 | esc   5.6% | res  84.7% | $0.27197 | FAIL | 
+th 0.5 | esc  10.7% | res  87.4% | $0.21769 | FAIL | 
+th 0.6 | esc  17.4% | res  90.5% | $0.15945 | PASS | 
+th 0.7 | esc  24.0% | res  93.8% | $0.10164 | PASS | 
+th 0.8 | esc  42.0% | res  97.1% | $0.04868 | PASS | 
+th 0.9 | esc  70.7% | res  98.0% | $0.03681 | PASS | 
+th 1.0 | esc 100.0% | res  98.3% | $0.03454 | PASS | *
+Chọn: 1.0 $0.03454, tiết kiệm -1.2% so với Sonnet
+Rẻ nhất không gate: 1.0 $0.03454
+
