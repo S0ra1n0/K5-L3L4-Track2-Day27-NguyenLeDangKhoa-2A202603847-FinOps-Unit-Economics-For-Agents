@@ -33,9 +33,17 @@ Mã sinh viên: 2A202603847
 
 ## Bài 4 · Prompt caching
 
-1. 
-2. 
-3. 
+1. Công thức hoà vốn: h = (w − 1) / (w − r), trong đó w là hệ số ghi cache, r là hệ số đọc (Sonnet r = 0.05).
+   - TTL 5 phút (w = 1.25): h = 0.25 / 1.20 ≈ **20.8%**.
+   - TTL 1 giờ (w = 2.0): h = 1 / 1.95 ≈ **51.3%**.
+
+   Trả thêm cho TTL 1 giờ khi traffic thưa: hai request cùng prefix thường cách nhau hơn 5 phút, nên cache 5 phút hết hạn trước khi được đọc lại và hit rate thực tế thấp. Đổi sang 1 giờ chỉ có lời khi hit rate với TTL 1 giờ vượt 51.3% và đủ cao để bù phần ghi đắt hơn. Ví dụ ở hit 80%: TTL 1 giờ tốn $0.01244/req, TTL 5 phút tốn $0.01004/req. Với 100k request/ngày (khoảng 70 request/phút), cache 5 phút luôn được dùng lại, nên không cần TTL 1 giờ.
+2. Cache chỉ khớp phần prefix giống hệt nhau từ đầu prompt đến breakpoint. Khi đặt order ID lên đầu, mỗi đơn hàng mới tạo ra một prefix khác, nên khoá cache khác. Dù system, policy, tools phía sau giống hệt nhau, chúng vẫn không được dùng lại (`shared_prefix_tokens` = 0). Kết quả là 2 hit / 8 miss, so với 9 hit / 1 miss khi để prefix ổn định trước; 2 hit đó chỉ là vì đơn A1 và B2 bị hỏi lại. Mỗi lần miss vẫn phải **ghi** hơn 8,000 token vào cache với giá ×1.25, tức là trả đắt hơn 25% so với không cache mà gần như không bao giờ được đọc lại.
+3. Trước khi cache, output chiếm khoảng 23% cost của request ($0.005 / $0.0214). Sau khi cache với hit 80%, output vẫn là $0.005 nhưng tổng chỉ còn $0.01004, nên chiếm **khoảng 50%** cost. Cache chỉ giảm tiền input, không giảm tiền output. Đòn bẩy tiếp theo là giảm output:
+   - Yêu cầu câu trả lời ngắn gọn và đặt `max_tokens`.
+   - Dùng output có cấu trúc thay vì văn dài.
+   - Chuyển ticket dễ sang model rẻ hơn (cascade như bài 3).
+   - Dùng batch (giảm 50%) cho việc không cần trả lời ngay.
 4. (tuỳ chọn)
 
 ## Bài 5 · Semantic-cache trap
