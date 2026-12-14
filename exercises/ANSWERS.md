@@ -67,10 +67,18 @@ Mã sinh viên: 2A202603847
 
 ## Bài 6 · Log sampling
 
-1. 
-2. 
-3. 
-4. 
+1. Đo được **giảm 5.9 lần**: từ 50,000 log còn 8,538, giữ đủ 98/98 log ERROR. Với 1M log/ngày, cost giảm từ $2.10 còn $0.36/ngày. Mức giảm thấp hơn "10–100×" vì tập giả lập có nhiều trace phải giữ nguyên: 567/5,000 trace (11.3%) có WARN, ERROR, chậm hơn 10s hoặc đắt hơn $1. Các trace này đóng góp 5,670 log, chiếm 66% số log giữ lại. Nếu chỉ tính trace bình thường thì mức giảm là 15.5 lần (44,330 → 2,868), nằm trong khoảng của slide. Hệ thống thật có ít trace lỗi hoặc chậm hơn, nên sẽ giảm được nhiều hơn.
+2. Dùng chung `bucket(trace_id)` để một trace được giữ hoặc bỏ **cả cụm**, không bị cắt vụn.
+   - Nếu tung đồng xu riêng cho từng log, mỗi trace sẽ còn lại vài bước lẻ (ví dụ giữ bước 3, mất bước 4). Khi đó không đọc lại được agent đã làm gì trong vòng lặp, nên không debug được.
+   - Với bucket chung, trace có bucket < 1% được giữ cả INFO lẫn DEBUG, tức là có trace đầy đủ.
+   - Bucket là hàm băm cố định theo trace_id, nên mọi service tự ra cùng một quyết định mà không cần trao đổi với nhau.
+3. Head sampling quyết định giữ hay bỏ ngay khi request bắt đầu, lúc chưa biết request sẽ chậm, đắt hay lỗi. Nó chỉ giữ ngẫu nhiên khoảng 10% số trace, nên sẽ bỏ khoảng 90% trong 176 trace chậm và 45 trace đắt hơn $1. Đó lại là những trace quan trọng nhất, ví dụ agent bị lặp vô hạn hoặc gọi tool quá nhiều. Tail sampling giữ log trong bộ đệm đến khi trace kết thúc, xem latency và cost thực tế rồi mới quyết định.
+4. Một số cách chỉnh policy:
+   - Tăng tỉ lệ giữ **trọn trace** cho request bình thường (ví dụ bucket < 2–5%, đủ mọi level), nhưng chỉ cho feature hoặc tenant đang cần debug và trong thời gian giới hạn, rồi trả về 1%.
+   - Chia mẫu theo feature/tenant, để feature ít traffic cũng có đủ mẫu.
+   - Thay log thô bằng metric tổng hợp: số bước, số tool call, token, histogram latency cho 100% request. Metric rẻ hơn log rất nhiều.
+   - Phí index ($1.70/1M event) đắt hơn phí ingest (4 GB × $0.10 = $0.40 cho 1M log 4 KB). Vì vậy có thể đưa log bình thường vào kho lưu trữ rẻ không index, khi cần mới lấy ra (rehydrate).
+   - Đặt hạn mức ngân sách log mỗi ngày và tự hạ tỉ lệ sampling khi gần chạm hạn mức.
 
 ## Bài 7 · Cut-validation gate
 
