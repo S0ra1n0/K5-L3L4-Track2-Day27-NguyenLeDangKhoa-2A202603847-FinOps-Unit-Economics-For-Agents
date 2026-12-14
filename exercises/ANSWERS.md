@@ -1,7 +1,7 @@
 # Bài làm Ngày 27 · FinOps
 
-Họ tên:
-Mã sinh viên:
+Họ tên: Nguyễn Lê Đăng Khoa
+Mã sinh viên: 2A202603847
 
 > Trả lời ngắn gọn, dẫn số liệu bạn chạy được. Câu hỏi đầy đủ nằm trong README của từng bài.
 
